@@ -207,15 +207,19 @@ async function main() {
   type TabEntry = { page: Page; site: string; ctxIndex: number };
   const tabs: TabEntry[] = [];
 
-  console.log(`\nOpening ${totalTabs} tabs...`);
+  console.log(`\nOpening ${totalTabs} tabs (staggered per context)...`);
   for (const [ctxIdx, ctx] of contexts.entries()) {
-    for (const { site, url } of targetUrls) {
+    // Load all sites within one context in parallel (same cookie jar)
+    const ctxTabs = await Promise.all(targetUrls.map(async ({ site, url }) => {
       const page = await ctx.newPage();
       await page.goto(url, { waitUntil: 'domcontentloaded' });
       const hasButton = (await page.locator('#btnbookdates').count()) > 0;
       console.log(`  ✓ [ctx ${ctxIdx + 1}] ${site} — ${hasButton ? 'ready' : 'MISSING'}`);
-      tabs.push({ page, site, ctxIndex: ctxIdx });
-    }
+      return { page, site, ctxIndex: ctxIdx };
+    }));
+    tabs.push(...ctxTabs);
+    // Brief pause between contexts to avoid server rejection
+    if (ctxIdx < contexts.length - 1) await sleep(1000);
   }
   console.log(`All ${tabs.length} tabs loaded.`);
 
@@ -276,14 +280,9 @@ async function main() {
   }
 
   // --- Keep browser open for manual login ---
-  console.log('\nBrowser open — complete login manually. Close any tab to exit.');
-  await Promise.race(
-    contexts.flatMap((ctx) => ctx.pages().map((p) => p.waitForEvent('close').catch(() => {}))),
-  );
-  for (const ctx of contexts) {
-    await ctx.close().catch(() => {});
-  }
-  await browser?.close().catch(() => {});
+  console.log('\nBrowser open — review tabs and complete login manually.');
+  console.log('Press Ctrl+C in terminal when done to exit.\n');
+  await new Promise(() => {});  // Block forever — user exits with Ctrl+C
 }
 
 main().catch((err) => {
