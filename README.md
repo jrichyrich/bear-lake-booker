@@ -23,7 +23,7 @@ Bear Lake Booker is a TypeScript CLI for monitoring Bear Lake State Park availab
 
 ## Setup
 ### Prerequisites
-- Node.js and npm.
+- Node.js 24 (the CI version) and npm. Older Node versions must support loading ES modules with `require()`.
 - Playwright browsers: `npx playwright install`
 - ReserveAmerica credentials stored in keychain if you want auto-fill / auto-login helpers: `npm run setup-keychain`
 
@@ -32,6 +32,13 @@ Bear Lake Booker is a TypeScript CLI for monitoring Bear Lake State Park availab
 npm install
 npx playwright install
 ```
+
+### Dependency maintenance
+
+The npm overrides update the selector parser used by Cheerio and the glob
+libraries used by Jest. Retest the offline parsers and coverage when removing
+them. The older callback-based glob dependency under rimraf is intentionally
+outside these version ranges.
 
 ### CLI Setup
 The repo exposes a top-level CLI named `bear-lake`.

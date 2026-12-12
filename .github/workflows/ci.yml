@@ -20,5 +20,13 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test -- --runInBand
+      - name: Load the HTML parser outside Jest
+        run: |
+          node --require tsx/cjs <<'JS'
+          const assert = require('node:assert/strict');
+          const { parsePageNavigation } = require('./src/reserveamerica.ts');
+          const html = '<span id="resulttotal_dr_1">4</span><span id="resulttotal_1">16</span>';
+          assert.equal(parsePageNavigation(html).totalSites, 16);
+          JS
       - name: Check local launch times in Mountain Time
         run: TZ=America/Denver npm test -- --runInBand tests/release-utils.test.ts
