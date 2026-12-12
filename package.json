@@ -49,7 +49,6 @@
   },
   "homepage": "https://github.com/jrichyrich/bear-lake-booker#readme",
   "devDependencies": {
-    "@types/cheerio": "^0.22.35",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.9.13",
     "jest": "^30.5.2",
