@@ -20,20 +20,21 @@
     "workflow": "tsx src/workflow.ts",
     "availability": "tsx src/availability.ts",
     "site-availability": "tsx src/site-availability.ts",
-    "release-july15-rehearse": "node bin/bear-lake.js rehearse --date 07/13/2026 --length 14 --accounts lisarichards1984,jrichards1981",
-    "release-july15-scout": "node bin/bear-lake.js scout --date 07/15/2026 --length 14 --showMatrix",
-    "release-july15-book": "node bin/bear-lake.js book --date 07/15/2026 --length 14 --accounts lisarichards1984,jrichards1981 --notificationProfile production",
-    "release-july15-fallback": "tsx src/release.ts --launchTime 07:59:59 -d 07/15/2026 -l 14 -o BIRCH -c 6 --book --accounts lisarichards1984@gmail.com,jrichards1981@gmail.com --siteList preferred-sites --projectionMode window-edge --headed --checkoutAuthMode manual --notificationProfile production --skipCartPreflight",
+    "release-july15-rehearse": "node bin/bear-lake.js rehearse --length 14 --accounts lisarichards1984,jrichards1981",
+    "release-july15-scout": "node bin/bear-lake.js scout --length 14 --showMatrix",
+    "release-july15-book": "node bin/bear-lake.js book --length 14 --accounts lisarichards1984,jrichards1981 --notificationProfile production",
+    "release-july15-fallback": "tsx src/release.ts --launchTime 07:59:59 -l 14 -o BIRCH -c 6 --book --accounts lisarichards1984@gmail.com,jrichards1981@gmail.com --siteList preferred-sites --projectionMode window-edge --headed --checkoutAuthMode manual --notificationProfile production --skipCartPreflight",
     "blitz": "tsx src/blitz.ts",
-    "july21-scout": "node bin/bear-lake.js scout --date 07/21/2026 --length 8 --showMatrix",
-    "july22-blitz": "tsx src/blitz.ts --date 07/22/2026 --length 7 --launchTime 08:00:00 --tabs 10 --sites BH18 --availabilitySnapshot 'camp sites/availability/snapshots/birch-2026-07-22-2026-08-04-2026-03-22T13-31-04-735Z.json'",
-    "july25-scout": "node bin/bear-lake.js scout --date 07/25/2026 --length 14 --showMatrix",
-    "july25-blitz": "tsx src/blitz.ts --date 07/25/2026 --length 14 --launchTime 08:00:00 --tabs 3 --sites BH47,BH50,BH55,BH57 --availabilitySnapshot 'camp sites/availability/snapshots/birch-2026-07-25-2026-08-07-2026-03-25T13-52-24-822Z.json'",
+    "july21-scout": "node bin/bear-lake.js scout --length 8 --showMatrix",
+    "july22-blitz": "tsx src/blitz.ts --length 7 --launchTime 08:00:00 --tabs 10 --sites BH18",
+    "july25-scout": "node bin/bear-lake.js scout --length 14 --showMatrix",
+    "july25-blitz": "tsx src/blitz.ts --length 14 --launchTime 08:00:00 --tabs 3 --sites BH47,BH50,BH55,BH57",
     "checkout": "tsx src/view-cart.ts --accounts lisarichards1984,jrichards1981",
     "display-holds": "tsx src/view-cart.ts",
     "test-session": "tsx scripts/test_session.ts",
     "find-open": "tsx scripts/find_open_date.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -50,15 +51,15 @@
   "devDependencies": {
     "@types/cheerio": "^0.22.35",
     "@types/jest": "^30.0.0",
-    "@types/node": "^25.3.3",
-    "jest": "^30.2.0",
-    "ts-jest": "^29.4.6",
-    "tsx": "^4.21.0",
+    "@types/node": "^25.9.13",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
-    "playwright": "^1.58.2",
+    "playwright": "^1.66.0",
     "playwright-extra": "^4.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2"
   }

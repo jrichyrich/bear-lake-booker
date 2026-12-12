@@ -1,3 +1,4 @@
+import { requireArrivalDate } from './availability-utils';
 import { type BrowserContext, type Page } from 'playwright';
 import { chromium } from 'playwright-extra';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -41,7 +42,7 @@ import {
 
 const { values } = parseArgs({
   options: {
-    date: { type: 'string', short: 'd', default: '07/22/2026' },
+    date: { type: 'string', short: 'd' },
     length: { type: 'string', short: 'l', default: '6' },
     loop: { type: 'string', short: 'o', default: 'BIRCH' },
     concurrency: { type: 'string', short: 'c', default: '10' },
@@ -79,7 +80,7 @@ Usage:
   npm run race -- [options]
 
 Options:
-  -d, --date <string>           Target arrival date (MM/DD/YYYY) [default: 07/22/2026]
+  -d, --date <string>           Target arrival date (MM/DD/YYYY) [required]
   -l, --length <string>         Length of stay in nights [default: 6]
   -o, --loop <string>           Campground loop name [default: BIRCH]
   -c, --concurrency <number>    Number of parallel agents [default: 10]
@@ -109,7 +110,7 @@ Options:
   process.exit(0);
 }
 
-const TARGET_DATE = values.date!;
+const TARGET_DATE = requireArrivalDate(values.date);
 const STAY_LENGTH = values.length!;
 const LOOP = values.loop!;
 const CONCURRENCY = parseInt(values.concurrency!, 10);

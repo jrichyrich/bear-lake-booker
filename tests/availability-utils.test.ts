@@ -1,4 +1,4 @@
-import { buildAvailabilityRow, buildDateRange } from '../src/availability-utils';
+import { buildAvailabilityRow, buildDateRange, requireArrivalDate } from '../src/availability-utils';
 import type { SearchResult, SiteAvailability } from '../src/reserveamerica';
 
 function makeSite(site: string, targetDateAvailable: boolean): SiteAvailability {
@@ -73,5 +73,16 @@ describe('availability utils', () => {
     );
 
     expect(row.bookableNow).toBe(false);
+  });
+});
+
+describe('requireArrivalDate', () => {
+  it.each([undefined, '', '  ', true])('requires an explicit arrival date for %p', (value) => {
+    expect(() => requireArrivalDate(value)).toThrow('--date MM/DD/YYYY');
+  });
+
+  it('accepts a leap day and rejects invalid calendar dates', () => {
+    expect(requireArrivalDate(' 02/29/2028 ')).toBe('02/29/2028');
+    expect(() => requireArrivalDate('02/29/2027')).toThrow('Invalid calendar date');
   });
 });

@@ -1,3 +1,4 @@
+import { formatDateString, parseDateString, requireArrivalDate } from './availability-utils';
 import { parseArgs } from 'util';
 import { spawnSync } from 'child_process';
 import {
@@ -22,26 +23,10 @@ import { buildArrivalStatusMatrix, buildStayWindowStatusMatrix } from './site-av
 import { loadSiteList } from './site-lists';
 import { loadWorkflowConfig, WORKFLOW_CONFIG_FILENAME } from './workflow-config';
 
-function parseSlashDate(value: string): Date {
-  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
-  if (!match) {
-    throw new Error(`Invalid date "${value}". Expected MM/DD/YYYY.`);
-  }
-
-  return new Date(Date.UTC(Number(match[3]), Number(match[1]) - 1, Number(match[2])));
-}
-
-function formatSlashDate(date: Date): string {
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(date.getUTCDate()).padStart(2, '0');
-  const year = date.getUTCFullYear();
-  return `${month}/${day}/${year}`;
-}
-
 function addDays(value: string, days: number): string {
-  const date = parseSlashDate(value);
+  const date = parseDateString(value);
   date.setUTCDate(date.getUTCDate() + days);
-  return formatSlashDate(date);
+  return formatDateString(date);
 }
 
 function formatLocalClockTime(date: Date): string {
@@ -152,14 +137,14 @@ Current defaults:
   accounts=${defaults.accounts.join(', ') || '(default account)'}
 
 Examples:
-  bear-lake scout --date 07/11/2026 --length 14
-  bear-lake scout --date 07/11/2026 --length 14 --showMatrix
-  bear-lake prep --date 07/11/2026 --length 14
-  bear-lake prep --date 07/11/2026 --length 14 --accounts lisa@gmail.com,jason@gmail.com --parallelAccounts
-  bear-lake validate --date 07/11/2026 --length 14
-  bear-lake rehearse --date 07/11/2026 --length 14
-  bear-lake book --date 07/11/2026 --length 14
-  bear-lake book --date 07/11/2026 --length 14 --dryRun
+  bear-lake scout --date MM/DD/YYYY --length 14
+  bear-lake scout --date MM/DD/YYYY --length 14 --showMatrix
+  bear-lake prep --date MM/DD/YYYY --length 14
+  bear-lake prep --date MM/DD/YYYY --length 14 --accounts lisa@gmail.com,jason@gmail.com --parallelAccounts
+  bear-lake validate --date MM/DD/YYYY --length 14
+  bear-lake rehearse --date MM/DD/YYYY --length 14
+  bear-lake book --date MM/DD/YYYY --length 14
+  bear-lake book --date MM/DD/YYYY --length 14 --dryRun
 `);
 }
 
@@ -237,6 +222,7 @@ export async function runWorkflowCliArgs(args = process.argv.slice(2)): Promise<
     throw new Error('Workflow commands require both --date MM/DD/YYYY and --length <nights>.');
   }
 
+  requireArrivalDate(date);
   const loadedSiteList = loadSiteList(siteList);
 
   if (command === 'scout') {
