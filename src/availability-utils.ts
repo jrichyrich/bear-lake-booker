@@ -35,6 +35,15 @@ export function parseDateString(value: string): Date {
   return date;
 }
 
+export function requireArrivalDate(value: unknown): string {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error('Provide an arrival date with --date MM/DD/YYYY.');
+  }
+  const date = value.trim();
+  parseDateString(date);
+  return date;
+}
+
 export function formatDateString(date: Date): string {
   const month = String(date.getUTCMonth() + 1).padStart(2, '0');
   const day = String(date.getUTCDate()).padStart(2, '0');

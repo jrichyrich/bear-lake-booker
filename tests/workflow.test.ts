@@ -145,6 +145,14 @@ describe('workflow CLI dispatch', () => {
     consoleLogSpy.mockRestore();
   });
 
+  test('rejects missing or impossible arrivals before any dispatch', async () => {
+    await expect(runWorkflowCliArgs(['book', '--length', '14'])).rejects.toThrow('--date');
+    await expect(runWorkflowCliArgs(['scout', '--date', '02/30/2028', '--length', '2']))
+      .rejects.toThrow('Invalid calendar date');
+    expect(runReleaseCliArgs).not.toHaveBeenCalled();
+    expect(runSiteAvailability).not.toHaveBeenCalled();
+  });
+
   test('scout dispatches directly to the site availability runner', async () => {
     await expect(runWorkflowCliArgs(['scout', '--date', '07/13/2026', '--length', '14'])).resolves.toBe(0);
 

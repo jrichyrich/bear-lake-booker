@@ -1,3 +1,4 @@
+import { requireArrivalDate } from './availability-utils';
 import { chromium } from 'playwright-extra';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const StealthPlugin = require('puppeteer-extra-plugin-stealth');
@@ -13,14 +14,17 @@ import { assertBookingWindow, getDynamicMaxDate, getDynamicRandomDate } from './
 
 const { values } = parseArgs({
   options: {
-    date: { type: 'string', short: 'd', default: '07/08/2026' },
+    date: { type: 'string', short: 'd' },
     length: { type: 'string', short: 'l', default: '6' },
     loop: { type: 'string', short: 'o', default: 'BIRCH' },
     monitorInterval: { type: 'string', short: 'i' },
   },
 });
 
-let TARGET_DATE = values.date!;
+const requestedDate = values.date?.trim().toLowerCase();
+let TARGET_DATE = requestedDate === 'max' || requestedDate === 'random'
+  ? requestedDate
+  : requireArrivalDate(values.date);
 const STAY_LENGTH = values.length!;
 const LOOP = values.loop!;
 const INTERVAL_MINS = values.monitorInterval ? parseInt(values.monitorInterval, 10) : null;

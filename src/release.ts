@@ -1,3 +1,4 @@
+import { requireArrivalDate } from './availability-utils';
 import { parseArgs } from 'util';
 import { spawnSync } from 'child_process';
 import { chromium } from 'playwright-extra';
@@ -43,7 +44,7 @@ let launchTime = '';
 let prepOnly = false;
 let parallelAccounts = false;
 let skipCartPreflight = false;
-let targetDate = '07/22/2026';
+let targetDate: string;
 let stayLength = '6';
 let loop = 'BIRCH';
 let concurrency = 10;
@@ -70,10 +71,10 @@ Usage:
   npm run book -- --prepOnly [booking options]
 
 Required:
-  --launchTime <HH:MM:SS>      Target launch time for today
+  --launchTime <HH:MM:SS>      Target launch time for today (except --prepOnly)
+  -d, --date <MM/DD/YYYY>      Target arrival date
 
 Common options:
-  -d, --date <MM/DD/YYYY>      Target arrival date
   -l, --length <nights>        Length of stay
   -o, --loop <name>            Loop name
   -c, --concurrency <count>    Agent count / target site count
@@ -107,7 +108,7 @@ function parseReleaseCliArgs(args: string[]): { showHelp: boolean; status: numbe
       prepOnly: { type: 'boolean', default: false },
       parallelAccounts: { type: 'boolean', default: false },
       skipCartPreflight: { type: 'boolean', default: false },
-      date: { type: 'string', short: 'd', default: '07/22/2026' },
+      date: { type: 'string', short: 'd' },
       length: { type: 'string', short: 'l', default: '6' },
       loop: { type: 'string', short: 'o', default: 'BIRCH' },
       concurrency: { type: 'string', short: 'c', default: '10' },
@@ -138,7 +139,7 @@ function parseReleaseCliArgs(args: string[]): { showHelp: boolean; status: numbe
   prepOnly = values.prepOnly === true;
   parallelAccounts = values.parallelAccounts === true;
   skipCartPreflight = values.skipCartPreflight === true;
-  targetDate = values.date as string;
+  targetDate = requireArrivalDate(values.date);
   stayLength = values.length as string;
   loop = values.loop as string;
   concurrency = parseInt(values.concurrency as string, 10);
@@ -482,12 +483,11 @@ async function main(originalArgs: string[]): Promise<number> {
 }
 
 export async function runReleaseCliArgs(args = process.argv.slice(2)): Promise<number> {
-  const parsed = parseReleaseCliArgs(args);
-  if (parsed.showHelp) {
-    return parsed.status;
-  }
-
   try {
+    const parsed = parseReleaseCliArgs(args);
+    if (parsed.showHelp) {
+      return parsed.status;
+    }
     return await main(args);
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));

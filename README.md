@@ -49,6 +49,14 @@ npm link
 bear-lake help
 ```
 
+## Arrival dates and saved runs
+
+Supply an arrival date with `--date MM/DD/YYYY` or `-d MM/DD/YYYY`. Monitoring also accepts the existing `max` and `random` options. The examples below show the date format. Choose an actual date for your trip.
+
+The July shortcuts still accept their original options and keep their stay lengths, timing, and site preferences. They no longer use last season's dates or snapshots. For example, use `npm run july25-scout -- --date "$ARRIVAL"` with your own `ARRIVAL` date. The blitz shortcuts also need a matching `--availabilitySnapshot` or `--arrivalShortlist` file from a current scout. A shortlist can supply the arrival date.
+
+Run `npm run typecheck` and `npm test -- --runInBand` to check the project offline.
+
 ## Session Model
 Sessions are stored under `.sessions/`.
 

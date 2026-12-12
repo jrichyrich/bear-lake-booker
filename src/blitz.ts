@@ -1,3 +1,4 @@
+import { requireArrivalDate } from './availability-utils';
 import { type BrowserContext, type Page } from 'playwright';
 import { chromium } from 'playwright-extra';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -109,7 +110,7 @@ async function main() {
     process.exit(1);
   }
 
-  const targetDate = values.date ?? '';
+  const targetDate = values.date === undefined ? '' : requireArrivalDate(values.date);
   const stayLength = values.length ?? '';
   const TABS_PER_SITE = Math.max(1, parseInt(values.tabs ?? '1', 10));
 
@@ -152,7 +153,7 @@ async function main() {
   }
 
   // --- Resolve dates ---
-  const resolvedDate = targetDate || (values.arrivalShortlist ? loadArrivalShortlist(values.arrivalShortlist).targetDate : '');
+  const resolvedDate = requireArrivalDate(targetDate || (values.arrivalShortlist ? loadArrivalShortlist(values.arrivalShortlist).targetDate : ''));
   const resolvedLength = stayLength || (values.arrivalShortlist ? loadArrivalShortlist(values.arrivalShortlist).stayLength : '');
 
   const targetUrls = targets.map((t) => ({
