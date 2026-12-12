@@ -91,16 +91,16 @@ function makeSnapshot(): AvailabilitySnapshot {
 
 describe('release-utils', () => {
   test('resolves scout and warmup schedule from an arbitrary launch time', () => {
-    const now = new Date('2026-03-10T06:00:00-07:00');
+    const now = new Date(2026, 2, 10, 6, 0, 0);
     const schedule = resolveReleaseSchedule(now, '09:15:30', 2, 45);
 
-    expect(schedule.launchAt.toISOString()).toBe('2026-03-10T15:15:30.000Z');
-    expect(schedule.scoutAt.toISOString()).toBe('2026-03-10T15:13:30.000Z');
-    expect(schedule.warmupAt.toISOString()).toBe('2026-03-10T15:14:45.000Z');
+    expect(schedule.launchAt).toEqual(new Date(2026, 2, 10, 9, 15, 30));
+    expect(schedule.scoutAt).toEqual(new Date(2026, 2, 10, 9, 13, 30));
+    expect(schedule.warmupAt).toEqual(new Date(2026, 2, 10, 9, 14, 45));
   });
 
   test('rejects a launch time that is already in the past for today', () => {
-    const now = new Date('2026-03-10T10:00:00-07:00');
+    const now = new Date(2026, 2, 10, 10, 0, 0);
 
     expect(() => resolveReleaseSchedule(now, '09:59:59', 2, 45)).toThrow('already in the past');
   });

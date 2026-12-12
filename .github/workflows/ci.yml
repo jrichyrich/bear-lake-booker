@@ -20,3 +20,5 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test -- --runInBand
+      - name: Check local launch times in Mountain Time
+        run: TZ=America/Denver npm test -- --runInBand tests/release-utils.test.ts
