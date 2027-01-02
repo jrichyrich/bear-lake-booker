@@ -52,13 +52,13 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^25.9.13",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15",
-    "tsx": "^4.23.15",
+    "ts-jest": "^29.4.16",
+    "tsx": "^4.23.18",
     "typescript": "^5.9.3"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "playwright-extra": "^4.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2"
   },
